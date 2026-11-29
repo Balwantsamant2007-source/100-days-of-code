@@ -1,0 +1,32 @@
+#include <stdio.h>
+int main()
+{
+    char s[100];
+    int i,j,flag=0;
+
+    fgets(s,100,stdin);
+
+    for(i=0;s[i]!='\0';i++)
+    {
+        if(s[i]>='a' && s[i]<='z')
+        {
+            for(j=0;j<i;j++)
+            {
+                if(s[i]==s[j])
+                {
+                    printf("%c",s[i]);
+                    flag=1;
+                    break;
+                }
+            }
+        }
+
+        if(flag==1)
+            break;
+    }
+
+    if(flag==0)
+        printf("-1");
+
+    return 0;
+}
